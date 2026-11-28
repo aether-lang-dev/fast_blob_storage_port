@@ -125,7 +125,7 @@ package dir so the `internal/` import is allowed) and assert against it.
 
 ## Status
 
-**Aether-only + modernized onto std (ae floor 0.931.0, tracking pin 0.949.0, aeb v0.348; was 0.542.0
+**Aether-only + modernized onto std (ae floor 0.931.0, tracking pin 0.951.0, aeb v0.348; was 0.542.0
 — see AETHER_PIN for what the upgrade changed).** The Go tree is gone;
 the repo leans on stdlib that landed in response to its own asks. Notable:
 - Randomness from std.cryptography CSPRNG + std.uuid (no clock-seeded PRNG).

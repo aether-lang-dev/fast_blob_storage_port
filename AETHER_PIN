@@ -126,4 +126,8 @@
 # os.getcwd use here). Verified on 0.949.0: scripts/aetest.sh and ./build.sh
 # on ghostbsd (FreeBSD 15.1 amd64), all suites passing, server built. AETHER_MIN is new in the
 # same commit and holds the real floor, 0.931.0.
-0.949.0
+# Raised 0.949.0 -> 0.951.0 (2026-11-28): a tracking-only bump, no new primitive needed and no
+# source change. Verified on 0.951.0: scripts/aetest.sh all suites passing and ./build.sh built the
+# server on ghostbsd (FreeBSD 15.1 amd64, with CFLAGS/LDFLAGS pointing at /usr/local for sqlite3.h);
+# ./bootstrap.sh accepted ae 0.951.0 against the AETHER_MIN floor. AETHER_MIN stays 0.931.0.
+0.951.0
