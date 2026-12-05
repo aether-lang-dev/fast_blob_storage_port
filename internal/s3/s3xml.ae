@@ -6,7 +6,7 @@
 // (parse_delete_keys), replacing fragile index_of scanning.
 
 import std.string
-import std.cryptography
+import extra.cryptography.legacy.digest
 import std.bytes
 import std.xml
 import std.collections (*)
@@ -233,7 +233,7 @@ multipart_etag(part_etags_joined: string) -> {
         i = i + 1
     }
     string.array_free(parts)
-    final_hex, e = cryptography.md5_hex(string.bytes(combined)[0..total])
+    final_hex, e = digest.md5_hex(string.bytes(combined)[0..total])
     if e != "" { return "", e }
     out = string.concat(final_hex, "-")
     out = string.concat(out, string.from_int(n))

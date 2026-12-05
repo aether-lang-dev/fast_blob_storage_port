@@ -39,6 +39,11 @@ done
 
 VENEER="$("$ROOT/scripts/sqlite_veneer.sh")"
 
+# The packages aether.toml names (aether-extra-cryptography: the S3 server's
+# MD5), from `ae lib-path`: its absolute entries are their module roots.
+PKG_LIB=$(cd "$ROOT" && ae lib-path 2>/dev/null | grep '^/' | paste -sd: -)
+LIBPATH="$LIBDIR${PKG_LIB:+:$PKG_LIB}"
+
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 cp "$TEST" "$WORK/probe.ae"
 
@@ -65,10 +70,10 @@ link_flags = "-L${VENEER} -lsqlite3"
 EOF
 
 printf '\n=== %s ===\n' "$1"
-if ! ( cd "$WORK" && AETHER_LIB_DIR="$LIBDIR" ae build probe.ae -o "$WORK/probe" >"$WORK/build.log" 2>&1 ); then
+if ! ( cd "$WORK" && AETHER_LIB_DIR="$LIBPATH" ae build probe.ae -o "$WORK/probe" >"$WORK/build.log" 2>&1 ); then
     echo "  [FAIL] build:"; sed 's/^/    /' "$WORK/build.log" | head -40; exit 1
 fi
 if [ ! -x "$WORK/probe" ]; then
     echo "  [FAIL] no binary produced:"; sed 's/^/    /' "$WORK/build.log" | head -40; exit 1
 fi
-AETHER_LIB_DIR="$LIBDIR" "$WORK/probe"
+AETHER_LIB_DIR="$LIBPATH" "$WORK/probe"

@@ -39,10 +39,14 @@ for f in $(find "$ROOT/lib" "$ROOT/internal" -name '*.ae' 2>/dev/null); do
     ln -sf "$f" "$LIBDIR/$(basename "$f")"
 done
 
+# The packages aether.toml names (aether-extra-cryptography: the S3 server's
+# MD5), from `ae lib-path`: its absolute entries are their module roots.
+PKG_LIB=$(cd "$ROOT" && ae lib-path 2>/dev/null | grep '^/' | paste -sd: -)
+
 run_one() {
     t="$1"
     printf '\n=== %s ===\n' "${t#$ROOT/}"
-    if ! AETHER_LIB_DIR="$LIBDIR" ae run "$t"; then
+    if ! AETHER_LIB_DIR="$LIBDIR${PKG_LIB:+:$PKG_LIB}" ae run "$t"; then
         echo "FAIL: $t"
         return 1
     fi

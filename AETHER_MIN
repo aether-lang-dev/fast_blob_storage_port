@@ -4,4 +4,7 @@
 # std.string no longer exports aether_string_raw_ptr from 0.931.0 (E0303), and
 # the code stopped using it. Raise only when the code starts needing a newer
 # primitive.
-0.931.0
+# Raised 0.931.0 -> 0.967.0 (2026-12-05): the S3 server's MD5 comes from the
+# aether-extra-cryptography package (std refuses md5 from 0.965.0), and that
+# package needs 0.967.0.
+0.967.0

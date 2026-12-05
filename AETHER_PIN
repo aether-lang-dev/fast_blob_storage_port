@@ -134,4 +134,14 @@
 # source change. Verified on 0.958.0: scripts/aetest.sh all suites passing and ./build.sh built the
 # server on ghostbsd (FreeBSD 15.1 amd64; sqlite3.h found with C_INCLUDE_PATH=/usr/local/include
 # LIBRARY_PATH=/usr/local/lib, since the veneer's cc ignores CFLAGS). AETHER_MIN stays 0.931.0.
-0.958.0
+# Raised 0.958.0 -> 0.967.0 (2026-12-05). A FLOOR MOVE: 0.965.0-0.967.0 moved the
+# collision-broken hashes out of std.cryptography into the aether-extra-cryptography
+# package, and std now refuses md5 by name. The S3 server's MD5 (Content-MD5, ETags,
+# multipart ETags) comes from that package (aether.toml, `ae add`), whose own floor is
+# 0.967.0. scripts/aetest.sh and scripts/aetest_sqlite.sh put the package roots from
+# `ae lib-path` on AETHER_LIB_DIR. Verified on cachyos (Linux x86_64) with a 0.967.0
+# release install and aeb built from main (6eebcd26: no released aeb builds on 0.967.0,
+# see AEB_PIN): scripts/aetest.sh, 19 suites, 94 specs green (the streamed PUT's ETag
+# held to the body's MD5, the multipart ETag to Go's), and ./build.sh builds the server.
+# No live round trip. AETHER_MIN moves to 0.967.0 with it.
+0.967.0

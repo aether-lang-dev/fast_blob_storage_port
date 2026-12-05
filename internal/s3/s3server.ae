@@ -9,7 +9,8 @@
 
 import std.http
 import std.string
-import std.cryptography
+import extra.cryptography.legacy.digest
+import extra.cryptography.legacy.md5
 import contrib.sqlite
 import storage
 import buckets
@@ -54,7 +55,7 @@ set_state(db: @keep ptr, data_dir: string) -> ptr {
 // length: http.request_body_bytes for a request body (embedded NULs
 // allowed), string.bytes(s)[0..n] for an owned AetherString read back.
 _etag(body: byte[]) -> string {
-    return cryptography.md5_hex(body)!
+    return digest.md5_hex(body)!
 }
 
 _send_error(res: ptr, status: int, code: string, msg: string, resource: string) {
@@ -364,7 +365,7 @@ _put_object_impl(ctx: *AppCtx, req: ptr, res: ptr) {
         _send_error(res, 400, "InvalidRequest", berr, path)
         return
     }
-    dctx, dnerr = cryptography.digest_new("md5")
+    dctx, dnerr = md5.new()
     total = http.request_body_length(req)
     long off = 0
     wok = 1
@@ -377,7 +378,7 @@ _put_object_impl(ctx: *AppCtx, req: ptr, res: ptr) {
                 werr = storage.stream_write(file, chunk, n, off)
                 if werr != "" { wok = 0  off = total }
                 else {
-                    cryptography.digest_update(dctx, string.bytes(chunk)[0..n])
+                    md5.update(dctx, string.bytes(chunk)[0..n])
                     off = off + n
                 }
             }
@@ -385,13 +386,13 @@ _put_object_impl(ctx: *AppCtx, req: ptr, res: ptr) {
     }
     storage.stream_finish(file)
     if wok == 0 {
-        cryptography.digest_free(dctx)
+        md5.free_ctx(dctx)
         storage.delete_object(data_dir, sp)
         _send_error(res, 500, "InternalError", "write failed", path)
         return
     }
 
-    etag = cryptography.digest_final_hex(dctx)!
+    etag = md5.final_hex(dctx)
     ct = http.get_header(req, "Content-Type")
     if ct == null { ct = "" }
     oid = uuid.v4()!
