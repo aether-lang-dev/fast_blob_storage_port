@@ -43,10 +43,11 @@
 # + ae 0.931.0 builds the server on Linux x86_64 and macOS arm64. It also
 # makes the hand-written -lnghttp2 in cmd/.build.ae unnecessary (aeb reads the
 # system libraries libaether needs since v0.336); that flag was removed.
-# NOT raised with AETHER_PIN's move to 0.967.0 (2026-12-05), because there is no aeb
-# release to raise it to: every released aeb (v0.350 included) calls
-# cryptography.sha256_file in its own lib, which 0.967.0 removed, so ./build.sh dies
-# before reaching cmd/. aeb's main has the fix (6eebcd26, "Hash files with
-# cache.hash_file"), and ./build.sh is verified with an aeb built from it. Raise this
-# to the first aeb release after v0.350.
-0.348.0
+# Raised 0.348.0 -> 0.351.0 (2026-12-05), with AETHER_PIN's 0.967.0. A FLOOR MOVE:
+# every released aeb before v0.351 (v0.350 included) calls cryptography.sha256_file in
+# its own lib, which Aether 0.967.0 removed, so ./build.sh died before reaching cmd/.
+# v0.351 hashes files with cache.hash_file and is the first release that builds on
+# 0.967.0 (its floor). Replaces the interim use of aeb main (6eebcd26).
+# Verified on cachyos with aeb v0.351 (get.sh, private prefix) + ae 0.967.0: ./build.sh builds the server,
+# scripts/aetest.sh (which runs aetest_sqlite.sh) 19 suites, 94 specs green.
+0.351.0

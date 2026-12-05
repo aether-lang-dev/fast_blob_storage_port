@@ -140,8 +140,8 @@
 # multipart ETags) comes from that package (aether.toml, `ae add`), whose own floor is
 # 0.967.0. scripts/aetest.sh and scripts/aetest_sqlite.sh put the package roots from
 # `ae lib-path` on AETHER_LIB_DIR. Verified on cachyos (Linux x86_64) with a 0.967.0
-# release install and aeb built from main (6eebcd26: no released aeb builds on 0.967.0,
-# see AEB_PIN): scripts/aetest.sh, 19 suites, 94 specs green (the streamed PUT's ETag
+# release install and aeb built from main (6eebcd26; AEB_PIN is now the released
+# v0.351, which builds on 0.967.0): scripts/aetest.sh, 19 suites, 94 specs green (the streamed PUT's ETag
 # held to the body's MD5, the multipart ETag to Go's), and ./build.sh builds the server.
 # No live round trip. AETHER_MIN moves to 0.967.0 with it.
 0.967.0
