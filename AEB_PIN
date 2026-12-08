@@ -50,4 +50,8 @@
 # 0.967.0 (its floor). Replaces the interim use of aeb main (6eebcd26).
 # Verified on cachyos with aeb v0.351 (get.sh, private prefix) + ae 0.967.0: ./build.sh builds the server,
 # scripts/aetest.sh (which runs aetest_sqlite.sh) 19 suites, 94 specs green.
-0.351.0
+# v0.352 (2026-12-08): a tracking bump, no new primitive needed and no build-file
+# change. v0.352 skips up-to-date c, cpp, zig, dart and moonbit steps and works out
+# regen caps over a module's whole import closure; its floor is still Aether 0.967.0.
+# Verified: the build compiles (see the commit).
+0.352.0
