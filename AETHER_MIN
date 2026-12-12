@@ -7,4 +7,7 @@
 # Raised 0.931.0 -> 0.967.0 (2026-12-05): the S3 server's MD5 comes from the
 # aether-extra-cryptography package (std refuses md5 from 0.965.0), and that
 # package needs 0.967.0.
-0.967.0
+# Raised 0.967.0 -> 0.984.0 (2026-12-12): not a new primitive. The family
+# tracks the current Aether release and supports nothing older, so the floor
+# is the release the suites last passed on (AETHER_PIN).
+0.984.0
