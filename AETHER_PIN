@@ -145,4 +145,5 @@
 # held to the body's MD5, the multipart ETag to Go's), and ./build.sh builds the server.
 # No live round trip. AETHER_MIN moves to 0.967.0 with it.
 # 0.984.0 (2026-12-12): a TRACKING bump, aeb stays v0.353; AETHER_MIN stays 0.967.0.
-0.984.0
+# 0.985.0 (2026-12-13): a TRACKING bump again, aeb stays v0.353; AETHER_MIN moves with it (family policy).
+0.985.0

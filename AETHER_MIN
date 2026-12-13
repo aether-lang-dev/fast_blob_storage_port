@@ -10,4 +10,5 @@
 # Raised 0.967.0 -> 0.984.0 (2026-12-12): not a new primitive. The family
 # tracks the current Aether release and supports nothing older, so the floor
 # is the release the suites last passed on (AETHER_PIN).
-0.984.0
+# Raised 0.984.0 -> 0.985.0 (2026-12-13): same policy, not a new primitive.
+0.985.0
